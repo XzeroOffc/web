@@ -1,0 +1,56 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heiz Digital</title>
+<style>
+body{font-family:Poppins;background:#f2f2f7;display:flex;justify-content:center;padding:20px}
+.card{background:#fff;padding:24px;border-radius:24px;max-width:420px;width:100%}
+select,input,button{width:100%;padding:14px;margin-top:12px;border-radius:14px}
+button{background:#007aff;color:#fff;border:none}
+.price{margin-top:12px;font-weight:700;color:#007aff}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>🚀 Heiz Digital</h2>
+
+<input placeholder="Nama">
+<input placeholder="Username Telegram">
+
+<select id="product">
+<option value="">-- Pilih Produk --</option>
+</select>
+
+<div class="price" id="price">Rp -</div>
+<button>PAYMENT</button>
+</div>
+
+<script>
+const select=document.getElementById("product");
+const price=document.getElementById("price");
+
+fetch("http://localhost:3000/products")
+.then(r=>r.json())
+.then(data=>{
+  for(let p in data){
+    const o=document.createElement("option");
+    o.value=data[p];
+    o.textContent=p;
+    select.appendChild(o);
+  }
+});
+
+select.onchange=()=>{
+  price.innerText=select.value
+   ? "Rp "+Number(select.value).toLocaleString("id-ID")
+   : "Rp -";
+};
+</script>
+
+</body>
+</html>
